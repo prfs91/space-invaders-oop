@@ -20,4 +20,15 @@ public class Configuracao {
 	/** Texto da barra de título da janela. */
 	public static final String TITULO = "Space Invaders por Roberta Ferreira";
 
+	/** Quantidade de linhas de ETs no início de cada nível. */
+	public static final int LINHAS_DE_ETS = 4;
+	/** Quantidade de ETs em cada linha. */
+	public static final int ETS_POR_LINHA = 12;
+	/** Espaço entre os ETs: 5 px na largura e na altura. */
+	public static final int ESPACAMENTO = 5;
+	/** Cada "célula" tem 50 px: 45 px do ET + 5 px de espaço (800 / 50 = 16 células por linha). */
+	public static final int TAMANHO_DA_CELULA = 50;
+	/** Os ETs começam afastados 2 células (100 px) da borda esquerda. */
+	public static final int MARGEM_INICIAL = 2 * TAMANHO_DA_CELULA;
+
 }
