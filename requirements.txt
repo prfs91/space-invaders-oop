@@ -1,0 +1,35 @@
+# ------------------------------------------------------------------
+# requirements.txt - space-invaders-oop
+#
+# Projeto Java puro: não tem dependências externas (nada de Maven,
+# Gradle ou pip). As linhas com # são informativas; as linhas sem #
+# são os IDs das extensões do VS Code, instaladas com:
+#   grep -v '^#' requirements.txt | grep -v '^$' | xargs -L1 code --install-extension
+# Passo a passo completo em docs/CONFIGURACAO_DO_AMBIENTE.md.
+# ------------------------------------------------------------------
+
+# ---- Programas (instalar antes, fora do VS Code) -------------------
+# JDK 21 ou 25 (LTS), ex.: Eclipse Temurin: compila e roda o jogo (javac/java)
+# Visual Studio Code (versão atual): editor
+# Git 2.30 ou mais novo: versionamento (no Windows traz o Git Bash)
+
+# ---- Bibliotecas usadas (todas já vêm no JDK) ----------------------
+# java.lang      String, Math, Thread, Runnable, Exception
+# java.util      ArrayList, HashMap, Set, Scanner
+# java.io        File, FileInput/OutputStream, ObjectInput/OutputStream, PrintStream, Serializable
+# java.awt       Graphics2D, Color, Font, Image, BorderLayout, GridLayout, eventos de teclado e mouse
+# javax.swing    JFrame, JComponent, JPanel, JLabel, JOptionPane
+# javax.imageio  ImageIO (leitura dos .png)
+
+# ---- Sistema -------------------------------------------------------
+# Ambiente gráfico (Windows, macOS ou Linux com interface): o jogo usa Swing
+
+# ---- Extensões do VS Code (um ID por linha, sem comentário na linha)
+# Extension Pack for Java (obrigatória)
+vscjava.vscode-java-pack
+# GitHub Pull Requests: issues e pull requests dentro do VS Code
+github.vscode-pull-request-github
+# Markdown Preview Mermaid: diagramas da documentação
+bierner.markdown-mermaid
+# VS Code em português (opcional)
+ms-ceintl.vscode-language-pack-pt-br

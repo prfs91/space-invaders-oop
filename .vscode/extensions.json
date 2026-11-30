@@ -1,0 +1,16 @@
+{
+	// Extensões recomendadas: ao abrir a pasta, o VS Code oferece instalar todas.
+	// (Ctrl+Shift+P > "Extensions: Show Recommended Extensions")
+	"recommendations": [
+		// OBRIGATÓRIA: pacote oficial de Java (linguagem, depurador, projetos Java)
+		"vscjava.vscode-java-pack",
+		// Issues e pull requests do GitHub dentro do VS Code
+		"github.vscode-pull-request-github",
+		// Mostra os diagramas Mermaid de docs/ARQUITETURA.md no preview do Markdown
+		"bierner.markdown-mermaid",
+		// Histórico do Git linha a linha (opcional)
+		"eamodio.gitlens",
+		// VS Code em português (opcional)
+		"ms-ceintl.vscode-language-pack-pt-br"
+	]
+}
