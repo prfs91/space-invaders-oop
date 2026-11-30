@@ -1,0 +1,29 @@
+{
+	// ---------------------------------------------------------------
+	// Configurações do projeto para o VS Code (valem só nesta pasta)
+	// ---------------------------------------------------------------
+
+	// Acentos dos comentários e textos do jogo
+	"files.encoding": "utf8",
+
+	// Indentação com TAB
+	"[java]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false,
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": "never"
+		}
+	},
+
+	// O projeto é reconhecido pelos arquivos .project/.classpath (formato Eclipse):
+	// código em src/, bytecode em bin/. Estas linhas valem se esses arquivos faltarem.
+	"java.project.sourcePaths": ["src"],
+	"java.project.outputPath": "bin",
+	"java.configuration.updateBuildConfiguration": "automatic",
+
+	// Esconde do Explorer o que é gerado
+	"files.exclude": {
+		"bin": true
+	}
+}

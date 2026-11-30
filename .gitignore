@@ -1,0 +1,49 @@
+# ------------------------------------------------------------------
+# .gitignore | space-invaders-oop (projeto Java / Eclipse)
+# O que NÃO deve ir para o GitHub
+# ------------------------------------------------------------------
+
+# Bytecode gerado pelo Eclipse ou pelo javac (é recriado a cada compilação)
+bin/
+out/
+*.class
+
+# Javadoc gerado (veja como gerar em docs/MANUAL_DE_CLONAGEM.md)
+doc/
+
+# Arquivos criados pelo próprio jogo ao rodar (cada máquina tem o seu placar)
+placar.dat
+placar.txt
+
+# Pacotes gerados
+*.jar
+
+# Metadados do workspace do Eclipse (ficam fora do projeto, mas por garantia)
+.metadata/
+.recommenders/
+RemoteSystemsTempFiles/
+
+# VS Code: versiona só a configuração do projeto (executar, tarefas, extensões)
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Outras IDEs
+.idea/
+*.iml
+nbproject/
+
+# Arquivo gerado pelo script de issues
+issues_criadas.md
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs e temporários
+*.log
+*.tmp
+*~
