@@ -8,7 +8,7 @@ bin/
 out/
 *.class
 
-# Javadoc gerado (veja como gerar em docs/MANUAL_DE_CLONAGEM.md)
+# Javadoc gerado
 doc/
 
 # Arquivos criados pelo próprio jogo ao rodar (cada máquina tem o seu placar)
@@ -34,9 +34,6 @@ RemoteSystemsTempFiles/
 .idea/
 *.iml
 nbproject/
-
-# Arquivo gerado pelo script de issues
-issues_criadas.md
 
 # Sistema operacional
 .DS_Store

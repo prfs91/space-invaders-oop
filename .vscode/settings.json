@@ -16,8 +16,7 @@
 		}
 	},
 
-	// O projeto é reconhecido pelos arquivos .project/.classpath (formato Eclipse):
-	// código em src/, bytecode em bin/. Estas linhas valem se esses arquivos faltarem.
+	// Projeto Java sem Maven/Gradle: código-fonte em src/, bytecode em bin/
 	"java.project.sourcePaths": ["src"],
 	"java.project.outputPath": "bin",
 	"java.configuration.updateBuildConfiguration": "automatic",

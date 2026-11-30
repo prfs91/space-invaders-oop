@@ -199,3 +199,6 @@ O terminal não está na raiz do projeto. Entre na pasta do projeto (`cd`) e rod
 
 **`Error: Could not find or load main class space_invaders.Main` no `java`**
 O projeto ainda não foi compilado ou o comando foi rodado fora da raiz. Compile antes (`Ctrl+Shift+B` ou o `javac`) e execute da raiz.
+
+**`javac` ou `javadoc`: comando não encontrado, mas o F5 funciona**
+A extensão Java compila e executa pelo F5 com o Java que vem embutido nela, mas o terminal e as tarefas precisam do JDK instalado no sistema. Instale o JDK completo (seção 1). No Linux, use o pacote `openjdk-21-jdk`, e não uma versão `-headless`, que não abre janelas Swing.

@@ -16,7 +16,6 @@ import space_invaders.configuracao.Configuracao;
  * Ele NÃO decide nada sobre as regras: só pergunta ao Jogo o que desenhar.
  *
  * @author Pamella Roberta Ferreira da Silva
- * @data 2026-11-29
  */
 
 public class SpaceComponent extends JComponent {
@@ -30,7 +29,7 @@ public class SpaceComponent extends JComponent {
 	public SpaceComponent () {
 
 		// setSize (800, 600) na janela, a barra de título "come" parte dos 600 px
-		// opitei usar setPreferredSize (800, 600) no componente achei mais adequado no Swing
+		// optei usar setPreferredSize (800, 600) no componente achei mais adequado no Swing
 		setPreferredSize (new Dimension (Configuracao.LARGURA_TELA, Configuracao.ALTURA_TELA));
 
 	}

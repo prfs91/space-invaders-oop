@@ -5,8 +5,7 @@ package space_invaders.configuracao;
  * do projeto disponibilizado no SIGAA. Se algum valor mudar, altere-o aqui
  * e o jogo inteiro acompanhará.
  *
- * @autora Pamella Roberta Ferreira da Silva
- * @data 2026-11-29
+ * @author Pamella Roberta Ferreira da Silva
  */
 
 public class Configuracao {

@@ -11,7 +11,6 @@ import space_invaders.configuracao.Configuracao;
  * Janela principal do Space Invaders.
  *
  * @author Pamella Roberta Ferreira da Silva
- * @data 2026-11-29
  */
 
 public class JanelaPrincipal extends JFrame {
