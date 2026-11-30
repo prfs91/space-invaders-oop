@@ -1,0 +1,24 @@
+{
+	// Tarefas do projeto: Ctrl+Shift+P > "Tarefas: Executar Tarefa"
+	// "Compilar" é a tarefa padrão de build: Ctrl+Shift+B
+	// Os comandos são os mesmos no Windows, no Linux e no macOS.
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compilar",
+			"type": "shell",
+			// a partir do Main, o javac segue os imports e compila as classes usadas, gravando os .class em bin/
+			"command": "javac -encoding UTF-8 -sourcepath src -d bin src/space_invaders/Main.java",
+			"group": { "kind": "build", "isDefault": true },
+			"problemMatcher": []
+		},
+		{
+			"label": "Executar",
+			"type": "shell",
+			// -cp bin: onde estão os .class (classpath); space_invaders.Main: a classe com o main
+			"command": "java -cp bin space_invaders.Main",
+			"dependsOn": "Compilar",
+			"problemMatcher": []
+		}
+	]
+}

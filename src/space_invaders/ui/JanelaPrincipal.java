@@ -39,9 +39,4 @@ public class JanelaPrincipal extends JFrame {
 		
 	}
 
-	// // MÉTODO TEMPORÁRIO APENAS PARA TESTE
-	// public static void main (String[] args) {
-	// 	new JanelaPrincipal ();
-	// }
-
 }

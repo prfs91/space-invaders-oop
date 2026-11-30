@@ -1,8 +1,8 @@
 # Configuração do ambiente
 
-Este manual explica como preparar uma máquina para desenvolver o **space-invaders-oop** no VS Code: os programas, as extensões, como clonar e abrir o projeto e como configurar o Git.
+Este manual explica como preparar uma máquina para desenvolver o **space-invaders-oop** no VS Code: os programas, as extensões, como clonar e abrir o projeto, como configurar o Git e como compilar e executar o jogo.
 
-> Diferente do Eclipse, o VS Code não cria projeto Java nem pastas sozinho: ele abre uma pasta, e a configuração do projeto fica em `.vscode/settings.json` (código-fonte em `src/`, arquivos compilados em `bin/`, que o Git ignora).
+> Diferente do Eclipse, o VS Code não cria projeto Java nem pastas sozinho: ele abre uma pasta, e a configuração fica nos arquivos de `.vscode/`: `settings.json` (código-fonte em `src/`, arquivos compilados em `bin/`, que o Git ignora), `launch.json` (execução com F5) e `tasks.json` (tarefas de compilar e executar).
 
 ## Sumário
 
@@ -10,7 +10,8 @@ Este manual explica como preparar uma máquina para desenvolver o **space-invade
 2. [Extensões do VS Code](#2-extensões-do-vs-code)
 3. [Clonar e abrir o projeto](#3-clonar-e-abrir-o-projeto)
 4. [Configurar o Git](#4-configurar-o-git)
-5. [Problemas comuns](#5-problemas-comuns)
+5. [Compilar e executar](#5-compilar-e-executar)
+6. [Problemas comuns](#6-problemas-comuns)
 
 ## 1. Programas
 
@@ -151,29 +152,50 @@ git branch --show-current
 
 O último comando deve mostrar `main`. Se mostrar `master`, renomeie com `git branch -M main`.
 
-## 5. Problemas comuns
+## 5. Compilar e executar
 
-**`fatal: not in a git directory` no `git config`, ou `detected dubious ownership` no `git status`**
-A pasta está num disco montado (por exemplo, em `/media/...`) cujo dono não é o seu usuário, e o Git se recusa a usá-la. Libere a pasta e recarregue o VS Code (`Ctrl+Shift+P` → **Desenvolvedor: Recarregar Janela**):
+O ponto de partida do jogo é a classe `space_invaders.Main` (`src/space_invaders/Main.java`). A configuração para executar e compilar pelo VS Code está em dois arquivos do projeto:
+
+- `.vscode/launch.json`: a configuração **Space Invaders**, usada pelo F5;
+- `.vscode/tasks.json`: as tarefas **Compilar** e **Executar**.
+
+> Execute sempre a partir da **raiz do projeto** (a pasta que contém `src/`): os comandos e as configurações usam caminhos relativos a ela.
+
+### Pelo VS Code
+
+| Atalho | O que faz |
+|---|---|
+| `F5` | executa o jogo com o depurador (permite usar pontos de parada) |
+| `Ctrl+F5` | executa o jogo sem o depurador |
+| `Ctrl+Shift+B` | roda a tarefa **Compilar** (gera os `.class` em `bin/`) |
+| **Terminal** → **Executar Tarefa...** → **Executar** | compila e executa pelo terminal |
+
+Na primeira vez, espere a extensão Java terminar de carregar o projeto (acompanhe pela barra de status) antes de apertar F5. Com F5, as mensagens do programa (`System.out`) aparecem no **Console de Depuração**.
+
+### Pelo terminal
+
+Na raiz do projeto:
 
 ```bash
-git config --global --add safe.directory /caminho/completo/da/pasta/space-invaders-oop
+javac -encoding UTF-8 -sourcepath src -d bin src/space_invaders/Main.java
+java -cp bin space_invaders.Main
 ```
 
-**`Extension 'xxx' not found` ao instalar pelo `requirements.txt`**
-Alguma linha sem `#` não é um ID de extensão, ou há um comentário na mesma linha do ID. Deixe nas linhas sem `#` somente os IDs, um por linha.
+- `javac` compila: a partir do `Main`, ele segue os `import` e compila as classes usadas, gravando os `.class` em `bin/`.
+- `java` executa: `-cp bin` informa onde estão os `.class` (o *classpath*) e `space_invaders.Main` é a classe com o `main`, pelo nome completo (pacote + classe).
 
-**O terminal diz `already installed`, mas o VS Code mostra o botão Instalar**
-A janela usa um perfil diferente do padrão. Instale pelo Jeito 1 ou use `--profile` (seção 2).
+Os mesmos comandos funcionam no Linux, no macOS, no Git Bash e no PowerShell.
 
-**Faixa "Modo Restrito" e nada de Java funcionando**
-A pasta não foi marcada como confiável. Clique em **Gerenciar** → **Confiar**.
+## 6. Problemas comuns
 
-**O VS Code não encontra o JDK**
-Confira `javac -version` no terminal. Se o JDK estiver instalado, feche e abra o VS Code e, se preciso, aponte o JDK em `Ctrl+Shift+P` → **Java: Configure Java Runtime**.
+**F5 pede para escolher um depurador ou não encontra a configuração "Space Invaders"**
+O arquivo `.vscode/launch.json` não existe ou a extensão Java ainda está carregando o projeto. Confira o arquivo e espere o carregamento terminar.
 
-**`code: command not found` (macOS)**
-No VS Code, `Ctrl+Shift+P` → **Shell Command: Install 'code' command in PATH**.
+**`Ctrl+Shift+B` pergunta qual tarefa rodar**
+A tarefa **Compilar** não está marcada como padrão. Em `.vscode/tasks.json`, ela precisa ter `"group": { "kind": "build", "isDefault": true }`.
 
-**Acentos aparecendo errado num arquivo**
-O arquivo foi salvo em outra codificação. Clique na codificação na barra de status → **Salvar com Codificação** → **UTF-8**.
+**`error: file not found: src/space_invaders/Main.java` no `javac`**
+O terminal não está na raiz do projeto. Entre na pasta do projeto (`cd`) e rode de novo.
+
+**`Error: Could not find or load main class space_invaders.Main` no `java`**
+O projeto ainda não foi compilado ou o comando foi rodado fora da raiz. Compile antes (`Ctrl+Shift+B` ou o `javac`) e execute da raiz.

@@ -1,0 +1,18 @@
+{
+	// Como o VS Code executa o jogo (F5 = com depurador, Ctrl+F5 = sem depurador)
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "java",
+			"name": "Space Invaders",
+			"request": "launch",
+			// classe com o main: nome completo (pacote + classe)
+			"mainClass": "space_invaders.Main",
+			// pasta de trabalho = raiz do projeto: os caminhos relativos partem daqui
+			"cwd": "${workspaceFolder}",
+			// acentos certos no Console de Depuração (System.out e System.err)
+			"vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+			"console": "internalConsole"
+		}
+	]
+}
