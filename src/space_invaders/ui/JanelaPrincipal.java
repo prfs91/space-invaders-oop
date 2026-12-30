@@ -6,6 +6,7 @@ import java.awt.Container;
 import javax.swing.JFrame;
 
 import space_invaders.configuracao.Configuracao;
+import space_invaders.jogo.CicloDeJogo;
 import space_invaders.jogo.Jogo;
 
 /**
@@ -45,6 +46,13 @@ public class JanelaPrincipal extends JFrame {
 		setDefaultCloseOperation (EXIT_ON_CLOSE);        // fechar a janela encerra o programa (e o thread do ciclo)
 		setVisible (true);                               // sempre por último na montagem da janela
 		
+		space.grabFocus ();                              // Como em Picasso.java da aula, o teclado vai para o jogo
+		
+		// o ciclo roda em um thread separado (slide 2 de Threads: não travar a interface)
+		CicloDeJogo cicloDeJogo = new CicloDeJogo (jogo, space);
+//		cicloDeJogo.run ();   // NÃO: rodaria no thread atual e travaria tudo (threads/Main.java)
+		cicloDeJogo.start ();                            // start cria o thread de verdade, e é ele que chama o run
+	
 	}
 
 }
