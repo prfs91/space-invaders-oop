@@ -33,6 +33,7 @@ public class ControleDoTeclado extends KeyAdapter {
 	public void keyPressed (KeyEvent e) {
 		if (e.getKeyCode () == KeyEvent.VK_LEFT) jogo.moverNaveParaEsquerda ();       // seção 4: seta esquerda
 		else if (e.getKeyCode () == KeyEvent.VK_RIGHT) jogo.moverNaveParaDireita ();  // seção 4: seta direita
+		else if (e.getKeyCode () == KeyEvent.VK_SPACE) jogo.pedirDisparo ();          // seção 4, tecla espaço		
 		tela.repaint ();                                 // slide 34 da aula: pedir o redesenho depois da interação
 	}
 
