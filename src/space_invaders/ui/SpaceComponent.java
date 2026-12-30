@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.JComponent;
 
@@ -29,6 +31,17 @@ public class SpaceComponent extends JComponent {
 	private Jogo jogo;
 
 	/**
+	 * Ao clicar no jogo, o componente pega de volta o foco do teclado
+	 * (útil se o foco foi para outra janela). Mesma ideia do mousePressed do Picasso.
+	 */
+	class OuvinteDoMouse extends MouseAdapter {          // Adapter: redefine só o método que interessa (slide 30 da aula)
+		@Override
+		public void mousePressed (MouseEvent e) {
+			grabFocus ();                                // a classe interna enxerga os métodos da classe de fora (slide 23 da aula)
+		}
+	}
+
+	/**
 	 * Cria o componente com o tamanho exato pedido no enunciado (800 x 600).
 	 */
 	public SpaceComponent () {
@@ -36,6 +49,8 @@ public class SpaceComponent extends JComponent {
 		// setSize (800, 600) na janela, a barra de título "come" parte dos 600 px
 		// optei usar setPreferredSize (800, 600) no componente achei mais adequado no Swing
 		setPreferredSize (new Dimension (Configuracao.LARGURA_TELA, Configuracao.ALTURA_TELA));
+		setFocusable (true);                             // como no Picasso.java da aula, sem foco o teclado não chega aqui
+		addMouseListener (new OuvinteDoMouse ());        // registra uma instância da classe interna
 
 	}
 
