@@ -9,6 +9,8 @@ import java.awt.Graphics2D;
 import javax.swing.JComponent;
 
 import space_invaders.configuracao.Configuracao;
+import space_invaders.jogo.Jogo;
+import space_invaders.modelos.Desenhavel;
 
 /**
  * Componente gráfico do jogo: desenha o fundo, o cabeçalho (placar, nível e
@@ -23,6 +25,9 @@ public class SpaceComponent extends JComponent {
 	// JComponent é Serializable: sem este número o VS Code (e o Eclipse) mostra um aviso (warning).
 	private static final long serialVersionUID = 1L;
 
+	/** O jogo que este componente desenha (separação modelo x visão). */
+	private Jogo jogo;
+
 	/**
 	 * Cria o componente com o tamanho exato pedido no enunciado (800 x 600).
 	 */
@@ -35,6 +40,14 @@ public class SpaceComponent extends JComponent {
 	}
 
 	/**
+	 * Liga o componente ao jogo que ele vai desenhar.
+	 * @param jogo o modelo (o Jogo) que vai ser desenhado
+	 */
+	public void setJogo (Jogo jogo) {
+		this.jogo = jogo;                                // [professor] this.atributo = parametro (slide do construtor, Mód. 1)
+	}
+
+	/**
 	 * Desenha tudo. O Swing chama este método sempre que alguém pede repaint ().
 	 */
 	@Override
@@ -44,6 +57,12 @@ public class SpaceComponent extends JComponent {
 		Graphics2D g2 = (Graphics2D) g;
 		desenharFundo (g2);
 		desenharCabecalho (g2);
+
+		// POLIMORFISMO: cada objeto sabe se desenhar (nave, ET, míssil ou bomba)
+		if (jogo == null) return;                        // if de uma linha (Acao.java): ainda não há jogo
+		for (Desenhavel desenhavel : jogo.getDesenhaveis ()) {
+			desenhavel.desenharSe (g2);                  // igual ao for de Picasso.paintComponent
+		}
 		
 	}
 
@@ -66,7 +85,13 @@ public class SpaceComponent extends JComponent {
 		g2.setColor (Color.WHITE);
 		g2.setFont (new Font ("Monospaced", Font.BOLD, 20));    // Font para ajustar o texto que estava muito pequeno
 		g2.drawString ("SPACE INVADERS", 316, 30);              // drawString único jeito que encontrei de escrever DENTRO do componente
-		
+
+		// placar e nível (seção 2 do enunciado)
+		if (jogo == null) return;
+		g2.setColor (Color.YELLOW);
+		g2.drawString ("PLACAR " + jogo.getPlacar (), 15, 38);  // [professor] concatenação de texto com + (slide 14 do Mód. 1)
+		g2.drawString ("NÍVEL " + jogo.getNivel (), 660, 38);
+
 	}
 
 }

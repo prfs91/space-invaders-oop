@@ -20,6 +20,8 @@ public class Configuracao {
 	/** Texto da barra de título da janela. */
 	public static final String TITULO = "Space Invaders por Roberta Ferreira";
 
+	// ------------ Formação dos ETs (seção 3 do enunciado) ------------
+
 	/** Quantidade de linhas de ETs no início de cada nível. */
 	public static final int LINHAS_DE_ETS = 4;
 	/** Quantidade de ETs em cada linha. */

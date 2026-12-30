@@ -5,7 +5,7 @@ import java.awt.Graphics2D;
 /**
  * Qualquer objeto que o SpaceComponent consegue desenhar.
  *
- * @author Pamella Roberta ferreira da Silva
+ * @author Pamella Roberta Ferreira da Silva
  */
 
 public interface Desenhavel {
