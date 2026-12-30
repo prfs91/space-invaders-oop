@@ -5,7 +5,7 @@ import java.awt.Graphics2D;
 /**
  * Tudo o que aparece na área do jogo e ocupa um retângulo: nave, ETs, mísseis e bombas.
  *
- * @author Pamella Roberta ferreira da Silva
+ * @author Pamella Roberta Ferreira da Silva
  */
 
 public abstract class ElementoGrafico implements Desenhavel {
@@ -98,6 +98,7 @@ public abstract class ElementoGrafico implements Desenhavel {
 			&& outro.getY () < y + altura;               // o topo dele está acima da minha base
 	}
 
+	@Override
 	public void desenharSe (Graphics2D g) {
 
 		desenharForma (g);                               // POLIMORFISMO: roda a versão da classe filha

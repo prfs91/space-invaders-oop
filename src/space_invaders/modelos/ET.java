@@ -17,7 +17,7 @@ public class ET extends ElementoGrafico implements Atirador, Pontuavel {
 	public static final int DIREITA = 0;
 	/** Código da direção para a esquerda */
 	public static final int ESQUERDA = 1;
-	/** Cada deslocamento lateral anda 1 célula 50 px */
+	/** Cada deslocamento lateral anda 1 célula (50 px). O enunciado não define esse passo: decisão do projeto. */
 	public static final int PASSO_HORIZONTAL = 50;
 	/** Ao chegar na borda, todos descem 50 px */
 	public static final int PASSO_VERTICAL = 50;
