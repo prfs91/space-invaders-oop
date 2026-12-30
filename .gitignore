@@ -3,6 +3,9 @@
 # O que NÃO deve ir para o GitHub
 # ------------------------------------------------------------------
 
+# Rascunhos locais
+scratch/
+
 # Bytecode gerado pelo Eclipse ou pelo javac (é recriado a cada compilação)
 bin/
 out/
