@@ -37,6 +37,8 @@ public class JanelaPrincipal extends JFrame {
 		jogo = new Jogo ();
 		space.setJogo (jogo);
 
+		space.addKeyListener (new ControleDoTeclado (jogo, space));  // forma 1 de ouvinte (arquivo separado)
+
 		// setSize (800, 600); // não usado porque a barra de título "come" parte da altura da janela
 		pack ();                                         // a janela se ajusta ao tamanho do SpaceComponent (800 x 600 exatos)
 		setResizable (false);                            // o enunciado pede tamanho FIXO
