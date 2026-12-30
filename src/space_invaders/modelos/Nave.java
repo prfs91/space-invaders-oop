@@ -28,6 +28,20 @@ public class Nave extends ElementoGrafico implements Atirador {
 				TAMANHO);                                    // construtor sobrecarregado (quadrado)
 	}
 
+	/** Anda 30 px para a esquerda, parando na borda. */
+	public void moverParaEsquerda () {
+		int novoX = getX () - PASSO;
+		if (novoX < 0) novoX = 0;                        // if de uma linha
+		setX (novoX);
+	}
+
+	/** Anda 30 px para a direita, parando na borda. */
+	public void moverParaDireita () {
+		int novoX = getX () + PASSO;
+		if (novoX > Configuracao.LARGURA_TELA - TAMANHO) novoX = Configuracao.LARGURA_TELA - TAMANHO;
+		setX (novoX);
+	}
+
 	/**
 	 * Solta um míssil que sai do "nariz" da nave (no centro, logo acima dela).
 	 * @return o novo míssil
