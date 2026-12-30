@@ -81,5 +81,15 @@ public class Jogo {
 	public int getNivel() {
 		return nivel;
 	}
+
+	/** Seta esquerda: a nave anda 30 px para a esquerda. */
+	public void moverNaveParaEsquerda () {
+		nave.moverParaEsquerda ();
+	}
+
+	/** Seta direita: a nave anda 30 px para a direita. */
+	public void moverNaveParaDireita () {
+		nave.moverParaDireita ();
+	}
 	
 }
