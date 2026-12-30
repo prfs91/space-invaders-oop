@@ -33,4 +33,9 @@ public class Configuracao {
 	/** Os ETs começam afastados 2 células (100 px) da borda esquerda. */
 	public static final int MARGEM_INICIAL = 2 * TAMANHO_DA_CELULA;
 
+	// ------------ Ciclo de jogo (seção 1 do enunciado) ------------
+
+	/** Intervalo entre dois ciclos do jogo, em milissegundos. */
+	public static final int INTERVALO_DO_CICLO = 100;
+
 }
