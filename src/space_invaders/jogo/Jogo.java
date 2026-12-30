@@ -30,7 +30,7 @@ public class Jogo {
 	private ArrayList<Projetil> projeteis = new ArrayList<Projetil> ();  // mísseis E bombas na mesma lista (polimorfismo)
 	private int contadorDeCiclos = 0;
 	private boolean disparoPedido = false;               // o teclado só "pede"; quem cria o míssil é o ciclo
-
+	private boolean pausado = false;                     // tecla P
 
 	/**
 	 * Cria um jogo novo, no nível 1.
@@ -50,8 +50,7 @@ public class Jogo {
 
 		projeteis = new ArrayList<Projetil> ();
 		disparoPedido = false;
-
-		contadorDeCiclos = 0;
+		pausado = false;
 
 		criarRodadaDeETs ();
 	}
@@ -97,16 +96,19 @@ public class Jogo {
 
 	/** Seta esquerda: a nave anda 30 px para a esquerda. */
 	public void moverNaveParaEsquerda () {
+		if (pausado) return;                             // pausado, a nave não se mexe
 		nave.moverParaEsquerda ();
 	}
 
 	/** Seta direita: a nave anda 30 px para a direita. */
 	public void moverNaveParaDireita () {
+		if (pausado) return;                             // pausado, a nave não se mexe
 		nave.moverParaDireita ();
 	}
 
 	/** Espaço: pede um míssil. Ele nasce no próximo ciclo (no máximo um por ciclo). */
 	public void pedirDisparo () {
+		if (pausado) return;                             // pausado, a nave não atira
 		disparoPedido = true;
 	}
 
@@ -115,6 +117,7 @@ public class Jogo {
 	 * mover, conferir quem fica e eliminar os demais.
 	 */
 	public void executarCiclo () {
+		if (pausado) return;                             // "o jogo é suspenso se a tecla p for pressionada"
 		contadorDeCiclos++;
 		ArrayList<Projetil> projeteisNovos = new ArrayList<Projetil> ();  // o que nascer neste ciclo entra no fim
 		moverProjeteis ();
@@ -145,6 +148,15 @@ public class Jogo {
 		}
 		projeteisQueContinuam.addAll (projeteisNovos);
 		projeteis = projeteisQueContinuam;
+	}
+
+	/** Liga/desliga a pausa. Inversão de boolean (como no exemplo da aula em alteradoQuandoB1Acionado = !alteradoQuandoB1Acionado) */
+	public void alternarPausa () {
+		pausado = !pausado;
+	}
+
+	public boolean isPausado() {
+		return pausado;
 	}
 	
 }

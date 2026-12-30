@@ -78,6 +78,8 @@ public class SpaceComponent extends JComponent {
 		for (Desenhavel desenhavel : jogo.getDesenhaveis ()) {
 			desenhavel.desenharSe (g2);                  // igual ao for de Picasso.paintComponent
 		}
+
+		if (jogo.isPausado ()) desenharAvisoDePausa (g2);  // tecla P (seção 1 do enunciado)
 		
 	}
 
@@ -107,6 +109,15 @@ public class SpaceComponent extends JComponent {
 		g2.drawString ("PLACAR " + jogo.getPlacar (), 15, 38);  // [professor] concatenação de texto com + (slide 14 do Mód. 1)
 		g2.drawString ("NÍVEL " + jogo.getNivel (), 660, 38);
 
+	}
+
+	/** Escreve "PAUSADO" no meio da tela enquanto o jogo está suspenso (tecla P). */
+	private void desenharAvisoDePausa (Graphics2D g2) {
+		g2.setColor (Color.YELLOW);
+		g2.setFont (new Font ("Monospaced", Font.BOLD, 48));
+		g2.drawString ("PAUSADO", 298, 320);
+		g2.setFont (new Font ("Monospaced", Font.PLAIN, 16));
+		g2.drawString ("aperte P para continuar", 290, 350);
 	}
 
 }
