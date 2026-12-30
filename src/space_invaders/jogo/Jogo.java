@@ -6,6 +6,7 @@ import space_invaders.configuracao.Configuracao;
 import space_invaders.modelos.Desenhavel;
 import space_invaders.modelos.ET;
 import space_invaders.modelos.Nave;
+import space_invaders.modelos.Projetil;
 
 /**
  * Estado e regras do Space Invaders: a nave, os ETs, o placar e o nível.
@@ -25,6 +26,12 @@ public class Jogo {
 	private int placar = 0;
 	private int nivel = 1;
 
+	// projéteis e ciclo
+	private ArrayList<Projetil> projeteis = new ArrayList<Projetil> ();  // mísseis E bombas na mesma lista (polimorfismo)
+	private int contadorDeCiclos = 0;
+	private boolean disparoPedido = false;               // o teclado só "pede"; quem cria o míssil é o ciclo
+
+
 	/**
 	 * Cria um jogo novo, no nível 1.
 	 */
@@ -40,6 +47,11 @@ public class Jogo {
 		placar = 0;
 		nivel = 1;
 		nave = new Nave ();
+
+		projeteis = new ArrayList<Projetil> ();
+		disparoPedido = false;
+
+		contadorDeCiclos = 0;
 
 		criarRodadaDeETs ();
 	}
@@ -70,6 +82,7 @@ public class Jogo {
 	public ArrayList<Desenhavel> getDesenhaveis () {
 		ArrayList<Desenhavel> desenhaveis = new ArrayList<Desenhavel> ();
 		desenhaveis.addAll (ets);
+		desenhaveis.addAll (projeteis);
 		desenhaveis.add (nave);
 		return desenhaveis;
 	}
@@ -90,6 +103,48 @@ public class Jogo {
 	/** Seta direita: a nave anda 30 px para a direita. */
 	public void moverNaveParaDireita () {
 		nave.moverParaDireita ();
+	}
+
+	/** Espaço: pede um míssil. Ele nasce no próximo ciclo (no máximo um por ciclo). */
+	public void pedirDisparo () {
+		disparoPedido = true;
+	}
+
+	/**
+	 * UM ciclo do jogo, na ordem da seção 1 do enunciado:
+	 * mover, conferir quem fica e eliminar os demais.
+	 */
+	public void executarCiclo () {
+		contadorDeCiclos++;
+		ArrayList<Projetil> projeteisNovos = new ArrayList<Projetil> ();  // o que nascer neste ciclo entra no fim
+		moverProjeteis ();
+		if (disparoPedido) {
+			projeteisNovos.add (nave.atirar ());         // POLIMORFISMO: Atirador.atirar () devolve um Missil
+			disparoPedido = false;
+		}
+		limparElementos (projeteisNovos);
+	}
+
+	/** Mísseis sobem e bombas descem 10 px: cada um sabe o seu sentido (polimorfismo). */
+	private void moverProjeteis () {
+		for (Projetil projetil : projeteis) {
+			projetil.seMover ();                         // como animais.get(i).seMover() da aula
+		}
+	}
+
+	/**
+	 * Monta listas NOVAS só com quem continua no jogo e troca as antigas
+	 * (regra de ouro: nunca remover de uma lista que outra parte do programa 
+	 * pode estar percorrendo).
+	 * @param projeteisNovos projéteis que nasceram neste ciclo
+	 */
+	private void limparElementos (ArrayList<Projetil> projeteisNovos) {
+		ArrayList<Projetil> projeteisQueContinuam = new ArrayList<Projetil> ();
+		for (Projetil projetil : projeteis) {
+			if (projetil.isAtivo () && !projetil.isForaDaTela ()) projeteisQueContinuam.add (projetil);
+		}
+		projeteisQueContinuam.addAll (projeteisNovos);
+		projeteis = projeteisQueContinuam;
 	}
 	
 }
